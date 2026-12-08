@@ -30,8 +30,9 @@ return new class extends Migration
 
             $table->boolean('is_primary')->default(false);   // the result shown in grids and search
             $table->timestamps();
-            
-            $table->fullText('text');
+
+            $table->unique(['media_id', 'engine']);          // a re-run updates the row
+            $table->index(['media_id', 'is_primary']);
         });
     }
 
